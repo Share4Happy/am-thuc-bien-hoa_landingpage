@@ -111,5 +111,29 @@ am-thuc-bien-hoa/
 
 ## 🌐 Triển Khai (Deployment)
 
+### 1. GitHub Actions & GitHub Pages (Khuyến nghị cho dự án hiện tại)
+Dự án đã được cấu hình tự động triển khai qua GitHub Actions với quy trình:
+- **Workflow:** `.github/workflows/deploy.yml` tự động build và deploy lên GitHub Pages mỗi khi push code lên nhánh `main`.
+- **Tên miền tùy chỉnh (Custom Domain):** Tệp `CNAME` chứa domain `amthucbienhoa.share4happy.com` (hoặc tên miền của bạn).
+- **Bỏ qua xử lý Jekyll:** Tệp `.nojekyll` giúp GitHub Pages phục vụ trực tiếp các file tĩnh và thư mục chứa header bảo mật.
+- **Trang 404 thân thiện:** Tệp `404.html` đồng bộ giao diện thương hiệu.
+
+**Các bước kích hoạt trên GitHub:**
+1. Vào kho lưu trữ trên GitHub $\rightarrow$ chọn thẻ **Settings** $\rightarrow$ chọn mục **Pages** (cột trái).
+2. Tại mục **Build and deployment** $\rightarrow$ **Source**: Chọn **GitHub Actions**.
+3. Tại mục **Custom domain**: Nhập tên miền (ví dụ: `amthucbienhoa.share4happy.com`) $\rightarrow$ Bấm **Save** và bật **Enforce HTTPS**.
+4. **Cấu hình bản ghi DNS tại nhà cung cấp tên miền:**
+   - **Nếu là tên miền con (subdomain, ví dụ: `amthucbienhoa.share4happy.com`):**
+     - Loại bản ghi (Type): `CNAME`
+     - Tên bản ghi (Host / Name): `amthucbienhoa`
+     - Giá trị trỏ đến (Value / Target): `phatnd249.github.io.` (hoặc `<username>.github.io.`)
+   - **Nếu là tên miền gốc (Apex domain, ví dụ: `amthucbienhoa.com`):**
+     - Tạo 4 bản ghi `A` trỏ đến các IP của GitHub Pages:
+       - `185.199.108.153`
+       - `185.199.109.153`
+       - `185.199.110.153`
+       - `185.199.111.153`
+
+### 2. Các nền tảng khác
 - **Vercel**: Đã có cấu hình sẵn trong `vercel.json` (bật cache tối ưu cho `asset/`, `css/`, `js/` và cấu hình HTTP Security Headers).
 - **Netlify / Cloudflare Pages**: Đã có tệp `_headers` tích hợp sẵn Content-Security-Policy (CSP) cho phép Google Fonts, RemixIcon và REST API của Share4Happy.
