@@ -119,14 +119,14 @@ Dự án đã được cấu hình tự động triển khai qua GitHub Actions 
 - **Trang 404 thân thiện:** Tệp `404.html` đồng bộ giao diện thương hiệu.
 
 **Các bước kích hoạt trên GitHub:**
-1. Vào kho lưu trữ trên GitHub $\rightarrow$ chọn thẻ **Settings** $\rightarrow$ chọn mục **Pages** (cột trái).
-2. Tại mục **Build and deployment** $\rightarrow$ **Source**: Chọn **GitHub Actions**.
+1. Vào kho lưu trữ trên GitHub [Share4Happy/am-thuc-bien-hoa_landingpage](https://github.com/Share4Happy/am-thuc-bien-hoa_landingpage) $\rightarrow$ chọn thẻ **Settings** $\rightarrow$ chọn mục **Pages** (cột trái).
+2. Tại mục **Build and deployment** $\rightarrow$ **Source**: Bắt buộc chọn **GitHub Actions** (thay vì *Deploy from a branch*).
 3. Tại mục **Custom domain**: Nhập tên miền (ví dụ: `amthucbienhoa.share4happy.com`) $\rightarrow$ Bấm **Save** và bật **Enforce HTTPS**.
 4. **Cấu hình bản ghi DNS tại nhà cung cấp tên miền:**
    - **Nếu là tên miền con (subdomain, ví dụ: `amthucbienhoa.share4happy.com`):**
      - Loại bản ghi (Type): `CNAME`
      - Tên bản ghi (Host / Name): `amthucbienhoa`
-     - Giá trị trỏ đến (Value / Target): `phatnd249.github.io.` (hoặc `<username>.github.io.`)
+     - Giá trị trỏ đến (Value / Target): `share4happy.github.io.`
    - **Nếu là tên miền gốc (Apex domain, ví dụ: `amthucbienhoa.com`):**
      - Tạo 4 bản ghi `A` trỏ đến các IP của GitHub Pages:
        - `185.199.108.153`
